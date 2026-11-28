@@ -38,4 +38,8 @@
     <string name="qs_tile_spacing_vertical_title">Vertical tile spacing</string>
     <string name="qs_tile_spacing_default_summary">Default (8 dp)</string>
     <string name="qs_tile_size_dp_summary">%d dp</string>
+
+    <!-- Apps privacy & spoofing -->
+    <string name="window_ignore_secure_title">Ignore window secure flags</string>
+    <string name="window_ignore_secure_summary">Allow screenshots and screen recordings in restricted apps</string>
 </resources>

@@ -132,6 +132,14 @@
                    android:value="com.android.settings.Settings$UserAspectRatioAppListActivity"/>
             <intent android:action="android.settings.MANAGE_USER_ASPECT_RATIO_SETTINGS"/>
         </Preference>
+
+        <SwitchPreferenceCompat
+            android:key="window_ignore_secure"
+            android:title="@string/window_ignore_secure_title"
+            android:summary="@string/window_ignore_secure_summary"
+            android:defaultValue="false"
+            android:order="23"
+            settings:controller="com.android.settings.applications.WindowIgnoreSecurePreferenceController"/>
     </PreferenceCategory>
 
 </PreferenceScreen>
