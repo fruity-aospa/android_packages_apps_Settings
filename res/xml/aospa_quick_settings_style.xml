@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Paranoid Android
+  SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="quick_settings_style_screen"
+    android:title="@string/quick_settings_style_title">
+
+    <PreferenceCategory
+        android:key="qs_brightness_category"
+        android:title="@string/qs_brightness_category_title">
+
+        <ListPreference
+            android:key="qs_show_brightness"
+            android:title="@string/qs_brightness_visibility_title"
+            android:summary="%s"
+            android:entries="@array/qs_brightness_visibility_entries"
+            android:entryValues="@array/qs_brightness_visibility_values"
+            android:defaultValue="1"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="qs_brightness_slider_round"
+            android:title="@string/qs_brightness_slider_round_title"
+            android:summary="@string/qs_brightness_slider_round_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="qs_brightness_position_bottom"
+            android:title="@string/qs_brightness_position_bottom_title"
+            android:summary="@string/qs_brightness_position_bottom_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="qs_show_auto_brightness_button"
+            android:title="@string/qs_show_auto_brightness_button_title"
+            android:summary="@string/qs_show_auto_brightness_button_summary"
+            android:defaultValue="true"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="qs_tiles_category"
+        android:title="@string/qs_tiles_category_title">
+
+        <SwitchPreferenceCompat
+            android:key="qs_tiles_circular"
+            android:title="@string/qs_tiles_circular_title"
+            android:summary="@string/qs_tiles_circular_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="qs_tiles_circular_size"
+            android:title="@string/qs_tiles_circular_size_title"
+            android:min="72"
+            android:max="80"
+            android:persistent="false"
+            settings:seekBarIncrement="1"
+            settings:iconStart="@drawable/ic_remove_24dp"
+            settings:iconEnd="@drawable/ic_add_24dp" />
+
+        <SwitchPreferenceCompat
+            android:key="qs_tile_accent_fill"
+            android:title="@string/qs_tile_accent_fill_title"
+            android:summary="@string/qs_tile_accent_fill_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="qs_tile_spacing_horizontal"
+            android:title="@string/qs_tile_spacing_horizontal_title"
+            android:min="4"
+            android:max="24"
+            android:persistent="false"
+            settings:seekBarIncrement="1"
+            settings:iconStart="@drawable/ic_remove_24dp"
+            settings:iconEnd="@drawable/ic_add_24dp" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="qs_tile_spacing_vertical"
+            android:title="@string/qs_tile_spacing_vertical_title"
+            android:min="4"
+            android:max="24"
+            android:persistent="false"
+            settings:seekBarIncrement="1"
+            settings:iconStart="@drawable/ic_remove_24dp"
+            settings:iconEnd="@drawable/ic_add_24dp" />
+
+    </PreferenceCategory>
+</PreferenceScreen>

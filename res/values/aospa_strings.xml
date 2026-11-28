@@ -3,4 +3,37 @@
     <!-- Black theme -->
     <string name="berry_black_theme_title">Use Black theme</string>
     <string name="berry_black_theme_summary">Force black background colors</string>
+
+    <!-- Quick settings & brightness customization -->
+    <string name="quick_settings_style_title">Quick settings &amp; brightness</string>
+    <string name="quick_settings_style_summary">Brightness slider style, tile shapes, accent fill, and spacing</string>
+    <string name="qs_brightness_category_title">Brightness slider</string>
+    <string name="qs_brightness_visibility_title">Show brightness bar</string>
+    <string-array name="qs_brightness_visibility_entries">
+        <item>Never</item>
+        <item>Expanded Quick Settings</item>
+        <item>Always</item>
+    </string-array>
+    <string-array name="qs_brightness_visibility_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="qs_brightness_slider_round_title">Circular capsule brightness slider</string>
+    <string name="qs_brightness_slider_round_summary">Use a rounded pill track with an embedded brightness icon</string>
+    <string name="qs_brightness_position_bottom_title">Show at bottom</string>
+    <string name="qs_brightness_position_bottom_summary">Place the brightness slider below Quick Settings tiles</string>
+    <string name="qs_show_auto_brightness_button_title">Adaptive brightness toggle</string>
+    <string name="qs_show_auto_brightness_button_summary">Show adaptive brightness button beside the slider</string>
+
+    <string name="qs_tiles_category_title">Tiles &amp; layout</string>
+    <string name="qs_tiles_circular_title">Circular Quick Settings tiles</string>
+    <string name="qs_tiles_circular_summary">Shape icon tiles as circles and large tiles as pills</string>
+    <string name="qs_tiles_circular_size_title">Circular tile size</string>
+    <string name="qs_tile_accent_fill_title">Accent-filled active tiles</string>
+    <string name="qs_tile_accent_fill_summary">Fill active dual-target tiles with your Monet accent color</string>
+    <string name="qs_tile_spacing_horizontal_title">Horizontal tile spacing</string>
+    <string name="qs_tile_spacing_vertical_title">Vertical tile spacing</string>
+    <string name="qs_tile_spacing_default_summary">Default (8 dp)</string>
+    <string name="qs_tile_size_dp_summary">%d dp</string>
 </resources>
