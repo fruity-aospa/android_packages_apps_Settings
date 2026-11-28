@@ -42,4 +42,6 @@
     <!-- Apps privacy & spoofing -->
     <string name="window_ignore_secure_title">Ignore window secure flags</string>
     <string name="window_ignore_secure_summary">Allow screenshots and screen recordings in restricted apps</string>
+    <string name="spoof_photos_title">Unlimited Google Photos storage</string>
+    <string name="spoof_photos_summary">Spoof device as Pixel XL for Google Photos backup</string>
 </resources>

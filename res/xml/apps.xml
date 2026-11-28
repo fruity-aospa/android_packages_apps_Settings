@@ -140,6 +140,14 @@
             android:defaultValue="false"
             android:order="23"
             settings:controller="com.android.settings.applications.WindowIgnoreSecurePreferenceController"/>
+
+        <SwitchPreferenceCompat
+            android:key="spoof_photos"
+            android:title="@string/spoof_photos_title"
+            android:summary="@string/spoof_photos_summary"
+            android:defaultValue="true"
+            android:order="24"
+            settings:controller="com.android.settings.applications.SpoofPhotosPreferenceController"/>
     </PreferenceCategory>
 
 </PreferenceScreen>
