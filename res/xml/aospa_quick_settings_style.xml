@@ -50,6 +50,13 @@
         android:title="@string/qs_tiles_category_title">
 
         <SwitchPreferenceCompat
+            android:key="dual_shade"
+            android:title="@string/qs_dual_shade_title"
+            android:summary="@string/qs_dual_shade_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
             android:key="qs_tiles_circular"
             android:title="@string/qs_tiles_circular_title"
             android:summary="@string/qs_tiles_circular_summary"

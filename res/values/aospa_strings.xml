@@ -27,6 +27,8 @@
     <string name="qs_show_auto_brightness_button_summary">Show adaptive brightness button beside the slider</string>
 
     <string name="qs_tiles_category_title">Tiles &amp; layout</string>
+    <string name="qs_dual_shade_title">Split Quick Settings</string>
+    <string name="qs_dual_shade_summary">Separate Quick Settings and notification panels</string>
     <string name="qs_tiles_circular_title">Circular Quick Settings tiles</string>
     <string name="qs_tiles_circular_summary">Shape icon tiles as circles and large tiles as pills</string>
     <string name="qs_tiles_circular_size_title">Circular tile size</string>

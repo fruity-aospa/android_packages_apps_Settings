@@ -16,6 +16,9 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.dashboard.DashboardFragment
 import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settings.system.ShadePanelsPreferenceController.Companion.isDualShadeAvailable
+import com.android.settings.system.ShadePanelsPreferenceController.Companion.isDualShadeEnabled
+import com.android.settings.system.ShadePanelsPreferenceController.Companion.setDualShadeEnabled
 import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.widget.SliderPreference
 
@@ -26,6 +29,7 @@ class QuickSettingsStyleFragment : DashboardFragment(), Preference.OnPreferenceC
     private var brightnessRoundPref: SwitchPreferenceCompat? = null
     private var brightnessBottomPref: SwitchPreferenceCompat? = null
     private var autoBrightnessButtonPref: SwitchPreferenceCompat? = null
+    private var dualShadePref: SwitchPreferenceCompat? = null
     private var circularTilesPref: SwitchPreferenceCompat? = null
     private var circularSizePref: SliderPreference? = null
     private var accentFillPref: SwitchPreferenceCompat? = null
@@ -45,17 +49,21 @@ class QuickSettingsStyleFragment : DashboardFragment(), Preference.OnPreferenceC
         brightnessRoundPref = findPreference(Settings.System.QS_BRIGHTNESS_SLIDER_ROUND)
         brightnessBottomPref = findPreference(Settings.System.QS_BRIGHTNESS_POSITION_BOTTOM)
         autoBrightnessButtonPref = findPreference(Settings.System.QS_SHOW_AUTO_BRIGHTNESS_BUTTON)
+        dualShadePref = findPreference(Settings.Secure.DUAL_SHADE)
         circularTilesPref = findPreference(Settings.System.QS_TILES_CIRCULAR)
         circularSizePref = findPreference(Settings.System.QS_TILES_CIRCULAR_SIZE)
         accentFillPref = findPreference(Settings.System.QS_TILE_ACCENT_FILL)
         spacingHorizontalPref = findPreference(Settings.System.QS_TILE_SPACING_H)
         spacingVerticalPref = findPreference(Settings.System.QS_TILE_SPACING_V)
 
+        dualShadePref?.isVisible = isDualShadeAvailable(requireContext())
+
         listOf(
                 brightnessVisibilityPref,
                 brightnessRoundPref,
                 brightnessBottomPref,
                 autoBrightnessButtonPref,
+                dualShadePref,
                 circularTilesPref,
                 circularSizePref,
                 accentFillPref,
@@ -109,6 +117,9 @@ class QuickSettingsStyleFragment : DashboardFragment(), Preference.OnPreferenceC
         }
 
         accentFillPref?.isChecked = getSystemBool(Settings.System.QS_TILE_ACCENT_FILL, false)
+        if (isDualShadeAvailable(requireContext())) {
+            dualShadePref?.isChecked = resolver.isDualShadeEnabled()
+        }
 
         syncSpacingSlider(spacingHorizontalPref, Settings.System.QS_TILE_SPACING_H)
         syncSpacingSlider(spacingVerticalPref, Settings.System.QS_TILE_SPACING_V)
@@ -157,6 +168,10 @@ class QuickSettingsStyleFragment : DashboardFragment(), Preference.OnPreferenceC
 
     override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
         when (preference.key) {
+            Settings.Secure.DUAL_SHADE -> {
+                val enabled = newValue as? Boolean ?: return false
+                requireContext().contentResolver.setDualShadeEnabled(enabled)
+            }
             Settings.System.QS_SHOW_BRIGHTNESS -> {
                 val value = (newValue as? String)?.toIntOrNull()?.coerceIn(0, 2) ?: return false
                 putSystemInt(Settings.System.QS_SHOW_BRIGHTNESS, value)
@@ -197,6 +212,14 @@ class QuickSettingsStyleFragment : DashboardFragment(), Preference.OnPreferenceC
         val SEARCH_INDEX_DATA_PROVIDER: BaseSearchIndexProvider =
             object : BaseSearchIndexProvider(R.xml.aospa_quick_settings_style) {
                 override fun isPageSearchEnabled(context: Context): Boolean = true
+
+                override fun getNonIndexableKeys(context: Context): MutableList<String> {
+                    val keys = super.getNonIndexableKeys(context)
+                    if (!isDualShadeAvailable(context)) {
+                        keys.add(Settings.Secure.DUAL_SHADE)
+                    }
+                    return keys
+                }
             }
     }
 }
