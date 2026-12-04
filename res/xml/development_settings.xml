@@ -406,6 +406,11 @@
         android:order="600">
 
         <SwitchPreferenceCompat
+            android:key="disable_secure_windows"
+            android:title="@string/disable_secure_windows"
+            android:summary="@string/disable_secure_windows_summary" />
+
+        <SwitchPreferenceCompat
             android:key="show_screen_updates"
             android:title="@string/show_screen_updates"
             android:summary="@string/show_screen_updates_summary" />

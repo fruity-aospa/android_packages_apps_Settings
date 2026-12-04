@@ -15807,4 +15807,9 @@
     <!-- Search keywords for Human interface device access setting -->
     <string name="keywords_access_hid">hid, human, access, device</string>
     <!-- Access HID end -->
+
+    <!-- Developer options: allow screenshots of apps that block them [CHAR LIMIT=50] -->
+    <string name="disable_secure_windows">Allow screenshots in all apps</string>
+    <!-- Developer options: summary for allowing screenshots of apps that block them [CHAR LIMIT=120] -->
+    <string name="disable_secure_windows_summary">Includes banking and other private screens. Any app recording the screen can see them too.</string>
 </resources>
