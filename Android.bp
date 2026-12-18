@@ -217,7 +217,12 @@ android_app {
         "settings-platform-compat-config",
     ],
     static_libs: ["Settings-core"],
-    uses_libs: ["org.apache.http.legacy"],
+    // Same order as the merged manifest, or ART rejects the odex.
+    uses_libs: [
+        "org.apache.http.legacy",
+        "extphonelib",
+        "qti-telephony-utils",
+    ],
     use_resource_processor: true,
     resource_dirs: [],
 // QTI_BEGIN: 2021-06-08: Telephony: Add 5G network mode preference in Developer Options menu.
